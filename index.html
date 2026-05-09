@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✦ Тест: Аминокислоты ✦</title>
+<style>
+  :root {
+    --pink-main: #d63384;
+    --pink-dark: #b02a6f;
+    --pink-light: #fce4ec;
+    --pink-border: #f4b6cd;
+    --pink-bg: #fff5f9;
+    --text-dark: #2b2b2b;
+    --text-soft: #555;
+    --green: #2e7d32;
+    --green-bg: #e8f5e9;
+    --red: #c62828;
+    --red-bg: #ffebee;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: #faf6f8;
+    color: var(--text-dark);
+    line-height: 1.55;
+  }
+
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 40px 50px 60px;
+    min-height: 100vh;
+    box-shadow: 0 0 30px rgba(214, 51, 132, 0.08);
+  }
+
+  /* Header */
+  .top-bar {
+    text-align: right;
+    color: var(--pink-main);
+    font-style: italic;
+    font-size: 14px;
+    border-bottom: 1px solid var(--pink-border);
+    padding-bottom: 8px;
+    margin-bottom: 30px;
+  }
+
+  h1 {
+    text-align: center;
+    color: var(--pink-main);
+    font-size: 32px;
+    margin: 10px 0 8px;
+    font-weight: bold;
+  }
+
+  .subtitle {
+    text-align: center;
+    color: var(--text-soft);
+    font-style: italic;
+    font-size: 15px;
+    margin-bottom: 6px;
+  }
+
+  .subtitle-small {
+    text-align: center;
+    color: var(--text-soft);
+    font-style: italic;
+    font-size: 14px;
+    margin-bottom: 35px;
+  }
+
+  h2 {
+    color: var(--pink-main);
+    font-size: 22px;
+    margin: 35px 0 15px;
+    border-bottom: 1px solid var(--pink-border);
+    padding-bottom: 6px;
+  }
+
+  h3 {
+    color: var(--pink-main);
+    font-size: 17px;
+    margin: 20px 0 10px;
+    border-bottom: 1px solid var(--pink-border);
+    padding-bottom: 4px;
+  }
+
+  /* Progress */
+  .progress-wrapper {
+    position: sticky;
+    top: 0;
+    background: #fff;
+    padding: 12px 0 8px;
+    z-index: 10;
+    border-bottom: 1px solid var(--pink-border);
+    margin-bottom: 20px;
+  }
+
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    color: var(--text-soft);
+    margin-bottom: 6px;
+  }
+
+  .progress-info b { color: var(--pink-main); }
+
+  .progress-bar {
+    height: 8px;
+    background: var(--pink-light);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--pink-main), #e91e63);
+    width: 0%;
+    transition: width 0.4s ease;
+  }
+
+  /* Question card */
+  .question {
+    background: var(--pink-bg);
+    border: 1px solid var(--pink-border);
+    border-radius: 8px;
+    padding: 22px 26px;
+    margin-bottom: 22px;
+    transition: all 0.3s ease;
+  }
+
+  .question.answered.correct {
+    background: var(--green-bg);
+    border-color: var(--green);
+  }
+
+  .question.answered.incorrect {
+    background: var(--red-bg);
+    border-color: var(--red);
+  }
+
+  .q-number {
+    color: var(--pink-main);
+    font-weight: bold;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+
+  .q-text {
+    font-size: 16px;
+    margin-bottom: 14px;
+    line-height: 1.5;
+  }
+
+  .q-text b { color: var(--pink-dark); }
+
+  /* Multiple choice options */
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .option {
+    background: #fff;
+    border: 1.5px solid var(--pink-border);
+    border-radius: 6px;
+    padding: 10px 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+  }
+
+  .option:hover:not(.disabled) {
+    border-color: var(--pink-main);
+    background: #fff;
+    transform: translateX(2px);
+  }
+
+  .option.selected {
+    border-color: var(--pink-main);
+    background: var(--pink-light);
+  }
+
+  .option.disabled { cursor: default; }
+
+  .option.correct-answer {
+    border-color: var(--green);
+    background: var(--green-bg);
+    color: var(--green);
+    font-weight: bold;
+  }
+
+  .option.wrong-answer {
+    border-color: var(--red);
+    background: var(--red-bg);
+    color: var(--red);
+    text-decoration: line-through;
+  }
+
+  .opt-letter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--pink-light);
+    color: var(--pink-main);
+    font-weight: bold;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  .option.correct-answer .opt-letter {
+    background: var(--green);
+    color: #fff;
+  }
+
+  .option.wrong-answer .opt-letter {
+    background: var(--red);
+    color: #fff;
+  }
+
+  /* Text input questions */
+  .input-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .text-input {
+    flex: 1;
+    min-width: 200px;
+    border: 1.5px solid var(--pink-border);
+    background: #fff;
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--text-dark);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .text-input:focus {
+    border-color: var(--pink-main);
+  }
+
+  .text-input.correct {
+    border-color: var(--green);
+    background: var(--green-bg);
+    color: var(--green);
+    font-weight: bold;
+  }
+
+  .text-input.incorrect {
+    border-color: var(--red);
+    background: var(--red-bg);
+  }
+
+  .check-btn {
+    background: var(--pink-main);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 22px;
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.2s;
+    font-weight: bold;
+  }
+
+  .check-btn:hover { background: var(--pink-dark); }
+  .check-btn:disabled {
+    background: #d8b8c7;
+    cursor: not-allowed;
+  }
+
+  /* Feedback */
+  .feedback {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-style: italic;
+    display: none;
+  }
+
+  .feedback.show { display: block; }
+
+  .feedback.correct {
+    background: var(--green-bg);
+    color: var(--green);
+    border-left: 3px solid var(--green);
+  }
+
+  .feedback.incorrect {
+    background: var(--red-bg);
+    color: var(--red);
+    border-left: 3px solid var(--red);
+  }
+
+  .feedback b { font-style: normal; }
+
+  /* Matching question */
+  .match-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .match-col-title {
+    font-weight: bold;
+    color: var(--pink-dark);
+    text-align: center;
+    padding: 6px;
+    background: var(--pink-light);
+    border-radius: 4px;
+    font-size: 14px;
+  }
+
+  .match-item {
+    background: #fff;
+    border: 1.5px solid var(--pink-border);
+    border-radius: 6px;
+    padding: 10px 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .match-item:hover:not(.matched):not(.disabled) {
+    border-color: var(--pink-main);
+    background: var(--pink-light);
+  }
+
+  .match-item.selected {
+    border-color: var(--pink-main);
+    background: var(--pink-light);
+    box-shadow: 0 0 0 2px rgba(214, 51, 132, 0.2);
+  }
+
+  .match-item.matched {
+    cursor: default;
+  }
+
+  .match-item.matched-correct {
+    background: var(--green-bg);
+    border-color: var(--green);
+    color: var(--green);
+  }
+
+  .match-item.matched-wrong {
+    background: var(--red-bg);
+    border-color: var(--red);
+    color: var(--red);
+  }
+
+  .match-badge {
+    display: inline-flex;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--pink-main);
+    color: #fff;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+    flex-shrink: 0;
+  }
+
+  /* Section divider */
+  .section-divider {
+    text-align: center;
+    color: var(--pink-main);
+    margin: 40px 0 20px;
+    font-size: 18px;
+    letter-spacing: 2px;
+  }
+
+  /* Final result */
+  #final-result {
+    display: none;
+    background: linear-gradient(135deg, var(--pink-bg), #fff);
+    border: 2px solid var(--pink-main);
+    border-radius: 12px;
+    padding: 35px;
+    text-align: center;
+    margin-top: 40px;
+  }
+
+  #final-result.show { display: block; }
+
+  .result-title {
+    color: var(--pink-main);
+    font-size: 26px;
+    margin-bottom: 16px;
+  }
+
+  .result-score {
+    font-size: 48px;
+    color: var(--pink-dark);
+    font-weight: bold;
+    margin: 15px 0;
+  }
+
+  .result-score span {
+    font-size: 24px;
+    color: var(--text-soft);
+  }
+
+  .result-message {
+    font-size: 17px;
+    color: var(--text-dark);
+    margin: 15px 0 25px;
+    font-style: italic;
+  }
+
+  .restart-btn {
+    background: var(--pink-main);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 30px;
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.2s;
+  }
+
+  .restart-btn:hover { background: var(--pink-dark); }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    margin-top: 50px;
+    padding-top: 15px;
+    border-top: 1px solid var(--pink-border);
+    color: var(--pink-main);
+    font-style: italic;
+    font-size: 14px;
+  }
+
+  /* Hint button */
+  .hint-row {
+    margin-top: 8px;
+    font-size: 13px;
+  }
+
+  .hint-toggle {
+    background: none;
+    border: none;
+    color: var(--pink-main);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    text-decoration: underline;
+    padding: 0;
+    font-style: italic;
+  }
+
+  .hint-text {
+    display: none;
+    margin-top: 6px;
+    padding: 8px 12px;
+    background: #fff;
+    border-left: 3px solid var(--pink-border);
+    color: var(--text-soft);
+    font-size: 13px;
+    font-style: italic;
+  }
+
+  .hint-text.show { display: block; }
+
+  /* Mobile */
+  @media (max-width: 720px) {
+    .container { padding: 20px 18px 40px; }
+    h1 { font-size: 24px; }
+    h2 { font-size: 19px; }
+    .question { padding: 16px 18px; }
+    .match-grid { grid-template-columns: 1fr; }
+    .input-row { flex-direction: column; align-items: stretch; }
+    .check-btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="top-bar">✦ @_nezilya. Курс биохимия с нуля</div>
+
+  <h1>✦ Тест. Аминокислоты ✦</h1>
+  <p class="subtitle">Источники, переваривание белков, всасывание, трансаминирование, дезаминирование, биогенные амины</p>
+  <p class="subtitle-small">Интерактивная проверка знаний</p>
+
+  <div class="progress-wrapper">
+    <div class="progress-info">
+      <span>Прогресс: <b id="progress-count">0 / 25</b></span>
+      <span>Правильно: <b id="correct-count">0</b></span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+  </div>
+
+  <!-- ============== БЛОК 1: ИСТОЧНИКИ И БАЛАНС ============== -->
+  <h2>1. Источники аминокислот и азотистый баланс</h2>
+
+  <!-- Q1 -->
+  <div class="question" data-type="mc" data-correct="1" id="q1">
+    <div class="q-number">Вопрос 1 из 25</div>
+    <div class="q-text">Свободные аминокислоты в клетках поступают из <b>трёх</b> источников. Какой из перечисленных <b>НЕ</b> относится к ним?</div>
+    <div class="options">
+      <div class="option" data-i="0"><span class="opt-letter">А</span>Белки пищи (после переваривания)</div>
+      <div class="option" data-i="1"><span class="opt-letter">Б</span>Депонированные в печени запасы свободных АК</div>
+      <div class="option" data-i="2"><span class="opt-letter">В</span>Распад собственных белков тканей</div>
+      <div class="option" data-i="3"><span class="opt-letter">Г</span>Синтез из углеводов (для заменимых АК)</div>
+    </div>
+    <div class="feedback"></div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="question" data-type="text" data-answers="заменим|заменимых" id="q2">
+    <div class="q-number">Вопрос 2 из 25</div>
+    <div class="q-text">Синтез из углеводов возможен только для ___________ аминокислот.</div>
+    <div class="input-row">
+      <input type="text" class="text-input" placeholder="Впишите ответ...">
+      <button class="check-btn">Проверить</button>
+    </div>
+    <div class="feedback"></div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="question" data-type="mc" data-correct="2" id="q3">
+    <div class="q-number">Вопрос 3 из 25</div>
+    <div class="q-text">Положительный азотистый баланс наблюдается у:</div>
+    <div class="options">
+      <div class="option" data-i="0"><span class="opt-letter">А</span>Здорового взрослого при нормальном питании</div>
+      <div class="option" data-i="1"><span class="opt-letter">Б</span>Пациентов с кахексией</div>
+      <div class="option" data-i="2"><span class="opt-letter">В</span>Детей и выздоравливающих после болезней</div>
+      <div class="option" data-i="3"><span class="opt-letter">Г</span>При длительном голодании</div>
+    </div>
+    <div class="feedback"></div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="question" data-type="mc" data-correct="1" id="q4">
+    <div class="q-number">Вопрос 4 из 25</div>
+    <div class="q-text">Доля незаменимых аминокислот в качественном белке должна составлять не менее:</div>
+    <div class="options">
+      <div class="option" data-i="0"><span class="opt-letter">А</span>10%</div>
+      <div class="option" data-i="1"><span class="opt-letter">Б</span>30%</div>
+      <div class="option" data-i="2"><span class="opt-letter">В</span>50%</div>
+      <div class="option" data-i="3"><span class="opt-letter">Г</span>70%</div>
+    </div>
+    <div class="feedback"></div>
+  </div>
+
+  <!-- ============== БЛОК 2: ДЕГРАДАЦИЯ И РЕГУЛЯЦИЯ ============== -->
+  <h2>2. Деградация белков и гормональная регуляция</h2>
+
+  <!-- Q5 -->
+  <div class="question" data-type="text" data-answers="убиквитин" id="q5">
+    <div class="q-number">Вопрос 5 из 25</div>
+    <div class="q-text">Меткой для протеасомной деградации, присоединяемой E3-лигазами, служит ___________.</div>
+    <div class="input-row">
+      <input type="text" class="text-input" placeholder="Впишите ответ...">
+      <button class="check-btn">Проверить</button>
+    </div>
+    <div class="feedback"></div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="question" data-type="mc" data-correct="2" id="q6">
+    <div class="q-number">Вопрос 6 из 25</div>
+    <div class="q-text">Лизосомная деградация (аутофагия) разрушает преимущественно:</div>
+    <div class="options">
+      <div class="option" data-i="0"><span class="opt-letter">А</span>Короткоживущие белки</div>
+      <div class="option" data-i="1"><span class="opt-letter">Б</span>Дефектные пептиды</div>
+      <div class="option" data-i="2"><span class="opt-letter">В</span>Долгоживущие белки и органеллы</div>
+      <div class="option" data-i="3"><span class="opt-letter">Г</span>Только мембранные белки</div>
+    </div>
+    <div class="feedback"></div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="question" data-type="mc" data-correct="0" id="q7">
+    <div class="q-number">Вопрос 7 из 25</div>
+    <div class="q-text">К <b>анаболическим</b> гормонам белкового обмена относятся:</div>
+    <div class="options">
+      <div class="option" data-i="0"><span class="opt-letter">А</span>Инсулин, соматотропин (СТГ), тироксин</div>
+      <div class="option" data-i="1"><span class="opt-letter">Б</span>Кортизол, глюкагон, адреналин</div>
+      <div class="option" data-i="2"><span class="opt-letter">В</span>Альдостерон, паратгормон, кальцитонин</div>
+      <div class="option" data-i="3"><span class="opt-letter">Г</span>Окситоцин, вазопрессин, пролактин</div>
+    </div>
+    <div class="feedback"></div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="question" data-type="text" data-answers="кортизол|глюкокортикоид|глюкокортикоиды" id="q8">
+    <div class="q-number">Вопрос 8 из 25</div>
+    <div class="q-text">Главный <b>катаболический</b> гормон, повышающийся при синдроме Иценко-Кушинга, — ___________.</div>
+    <div class="input-row">
+      <input type="text" class="text-input" placeholder="Впишите ответ...">
+      <button class="check-btn">Проверить</button>
+    </div>
+    <div class="hint-row"><button class="hint-toggle" onclick="toggleHint(this)">показать подсказку</button>
+      <div class="hint-text">Это стероидный гормон коры надпочечников, активирующий протеолиз для глюконеогенеза.</div>
+    </div>
+    <div class="feedback"></div>
+  </div>
+
+  <!-- ============== БЛОК 3: ЖЕЛУДОК И ПЕПСИН ============== -->
+  <h2>3. Переваривание в желудке</h2>
+
+  <!-- Q9 — matching -->
+  <div class="question" data-type="match" id="q9">
+    <div class="q-number">Вопрос 9 из 25</div>
+    <div class="q-text">Соотнесите <b>клетки желудочных желёз</b> и их секрет. Кликните клетку слева, затем её секрет справа.</div>
+    <div class="match-grid">
+      <div class="match-col-title">Клетки</div>
+      <div class="match-col-title">Секрет</div>
+    </div>
+    <div class="match-grid" id="match-area-q9">
+      <div class="match-item left" data-id="L1" data-pair="R3">Главные</div>
+      <div class="match-item right" data-id="R1" data-pair="L4">HCl + фактор Касла</div>
+      <div class="match-item left" data-id="L2" data-pair="R5">G-клетки</div>
+      <div class="match-item right" data-id="R2" data-pair="L3">Гистамин</div>
+      <div class="match-item left" data-id="L3" data-pair="R2">ECL-клетки</div>
+      <div class="match-item right" data-id="R3" data-pair="L1">Пепсиноген, гастриксин</div>
+      <div class="match-item left" data-id="L4" data-pair="R1">Обкладочные</div>
+      <div class="match-item right" data-id="R4" data-pair="L5">Соматостатин</div>
+      <div class="match-item left" data-id="L5" data-pair="R4">D-клетки</div>
+      <div class="match-item right" data-id="R5" data-pair="L2">Гастрин</div>
+    </div>
+    <div class="feedback"></div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="question" data-type="text" data-answers="карбоангидраза|карбоангидразы" id="q10">
+    <div class="q-number">Вопрос 10 из 25</div>
+    <div class="q-text">Реакцию <i>CO₂ + H₂O → H₂CO₃</i> в обкладочных клетках катализирует фермент ___________.</div>
+    <div class="input-row">
+      <input type="text" class="text-input" placeholder="Впишите ответ...">
+      <button class="check-btn">Проверить</button>
+    </div>
+    <div class="feedback"></div>
+  </div>
+
+  <!-- Q11 -->
+  <div class="question" data-type="mc" data-correct="2" id="q11">
+    <div class="q-number">Вопрос 11 из 25</div>
+    <div class="q-text">H⁺ выходит в просвет желудка через мембранный белок-мишень омепразола. Это:</div>
+    <div class="options">
+      <div class="option" data-i="0"><span class="opt-letter">А</span>Na⁺/K⁺-АТФаза</div>
+      <div class="option" data-i="1"><span class="opt-letter">Б</span>Ca²⁺-АТФаза</div>
+      <div class="option" data-i="2"><span class="opt-letter">В</span>H⁺/K⁺-АТФаза (протонная помпа)</div>
+      <div class="option" data-i="3"><span class="opt-letter">Г</span>Cl⁻-канал</div>
+    </div>
+    <div class="feedback"></div>
+  </div>
+
+  <!-- Q12 -->
+  <div class="question" data-type="text" data-answers="1,5-2,0|1,5–2,0|1.5-2.0|1.5–2.0|1,5—2,0|1,5 - 2,0" id="q12">
+    <div class="q-number">Вопрос 12 из 25</div>
+    <div class="q-text">Укажите оптимальный pH желудочного сока для работы пепсина (диапазон цифрами):</div>
+    <div class="input-row">
+      <input type="text" class="text-input" placeholder="Например: 1,5–2,0">
+      <button class="check-btn">Проверить</button>
+    </div>
+    <div class="feedback"></div>
+  </div>
+
+  <!-- Q13 -->
+  <div class="question" data-type="mc" data-correct="1" id="q13">
+    <div class="q-number">Вопрос 13 из 25</div>
+    <div class="q-text">Активация пепсиногена в пепсин происходит:</div>
+    <div class="options">
+      <div class="option" data-i="0"><span class="opt-letter">А</span>Только под действием энтеропептидазы</div>
+      <div class="option" data-i="1"><span class="opt-letter">Б</span>HCl изменяет конформацию + аутокатализ пепсином</div>
+      <div class="option" data-i="2"><span class="opt-letter">В</span>Под действием трипсина из кишечника</div>
+      <div class="option" data-i="3"><span class="opt-letter">Г</span>Спонтанно при контакте с пищей</div>
+    </div>
+    <div class="feedback"></div>
+  </div>
+
+  <!-- Q14 -->
+  <div class="question" data-type="text" data-answers="пернициозная|перниц" id="q14">
+    <div class="q-number">Вопрос 14 из 25</div>
+    <div class="q-text">При ахилии нарушается выработка фактора Касла → развивается ___________ анемия.</div>
+    <div class="input-row">
+      <input type="text" class="text-input" placeholder="Впишите ответ...">
+      <button class="check-btn">Проверить</button>
+    </div>
+    <div class="feedback"></div>
+  </div>
+
+  <!-- ============== БЛОК 4: КИШЕЧНИК И ПРОТЕАЗЫ ============== -->
+  <h2>4. Переваривание в кишечнике</h2>
+
+  <!-- Q15 -->
+  <div class="question" data-type="text" data-answers="энтеропептидаза|энтеропептидазой|энтерокиназа|энтерокиназой" id="q15">
+    <div class="q-number">Вопрос 15 из 25</div>
+    <div class="q-text">Трипсиноген активируется ферментом эпителия кишечника — ___________.</div>
+    <div class="input-row">
+      <input type="text" class="text-input" placeholder="Впишите ответ...">
+      <button class="check-btn">Проверить</button>
+    </div>
+    <div class="feedback"></div>
+  </div>
+
+  <!-- Q16 — matching specificity -->
+  <div class="question" data-type="match" id="q16">
+    <div class="q-number">Вопрос 16 из 25</div>
+    <div class="q-text">Соотнесите <b>протеазы и их специфичность</b>:</div>
+    <div class="match-grid">
+      <div class="match-col-title">Фермент</div>
+      <div class="match-col-title">Что расщепляет</div>
+    </div>
+    <div class="match-grid" id="match-area-q16">
+      <div class="match-item left" data-id="L1" data-pair="R2">Трипсин</div>
+      <div class="match-item right" data-id="R1" data-pair="L4">С-концевые Арг и Лиз</div>
+      <div class="match-item left" data-id="L2" data-pair="R3">Химотрипсин</div>
+      <div class="match-item right" data-id="R2" data-pair="L1">Связи после Арг и Лиз</div>
+      <div class="match-item left" data-id="L3" data-pair="R4">Карбоксипептидаза А</div>
+      <div class="match-item right" data-id="R3" data-pair="L2">Связи после ароматических АК</div>
+      <div class="match-item left" data-id="L4" data-pair="R1">Карбоксипептидаза B</div>
+      <div class="match-item right" data-id="R4" data-pair="L3">С-концевые ароматические/гидрофобные АК</div>
+    </div>
+    <div class="feedback"></div>
+  </div>
+
+  <!-- Q17 -->
+  <div class="question" data-type="mc" data-correct="1" id="q17">
+    <div class="q-number">Вопрос 17 из 25</div>
+    <div class="q-text">Защита клеток поджелудочной железы от <b>преждевременной</b> активации трипсина обеспечивается:</div>
+    <div class="options">
+      <div class="option" data-i="0"><span class="opt-letter">А</span>Высоким pH в ацинусах</div>
+      <div class="option" data-i="1"><span class="opt-letter">Б</span>Белком-ингибитором трипсина</div>
+      <div class="option" data-i="2"><span class="opt-letter">В</span>Постоянной секрецией соматостатина</div>
+      <div class="option" data-i="3"><span class="opt-letter">Г</span>Слоем муцина внутри клеток</div>
+    </div>
+    <div class="feedback"></div>
+  </div>
+
+  <!-- Q18 -->
+  <div class="question" data-type="text" data-answers="pept-1|pept1|пепт-1|пепт1|pept" id="q18">
+    <div class="q-number">Вопрос 18 из 25</div>
+    <div class="q-text">Н⁺-зависимый переносчик ди- и трипептидов через апикальную мембрану энтероцитов называется ___________.</div>
+    <div class="input-row">
+      <input type="text" class="text-input" placeholder="Например: PEPT-1">
+      <button class="check-btn">Проверить</button>
+    </div>
+    <div class="feedback"></div>
+  </div>
+
+  <!-- Q19 -->
+  <div class="question" data-type="text" data-answers="глутатион|γ-глутатион" id="q19">
+    <div class="q-number">Вопрос 19 из 25</div>
+    <div class="q-text">В γ-глутамильном цикле донором γ-глутамильного остатка служит трипептид ___________ (γ-глу-цис-гли).</div>
+    <div class="input-row">
+      <input type="text" class="text-input" placeholder="Впишите ответ...">
+      <button class="check-btn">Проверить</button>
+    </div>
+    <div class="feedback"></div>
+  </div>
+
+  <!-- Q20 -->
+  <div class="question" data-type="mc" data-correct="2" id="q20">
+    <div class="q-number">Вопрос 20 из 25</div>
+    <div class="q-text">Сколько молекул АТФ затрачивается на транспорт <b>одной</b> молекулы АК через γ-глутамильный цикл?</div>
+    <div class="options">
+      <div class="option" data-i="0"><span class="opt-letter">А</span>1 АТФ</div>
+      <div class="option" data-i="1"><span class="opt-letter">Б</span>2 АТФ</div>
+      <div class="option" data-i="2"><span class="opt-letter">В</span>3 АТФ</div>
+      <div class="option" data-i="3"><span class="opt-letter">Г</span>4 АТФ</div>
+    </div>
+    <div class="feedback"></div>
+  </div>
+
+  <!-- ============== БЛОК 5: ТРАНСАМИНИРОВАНИЕ И ДЕЗАМИНИРОВАНИЕ ============== -->
+  <h2>5. Трансаминирование и дезаминирование</h2>
+
+  <!-- Q21 -->
+  <div class="question" data-type="text" data-answers="пиридоксальфосфат|пиридоксаль-фосфат|пиридоксальфосфата|пф|pyridoxal phosphate|пиридоксаль фосфат" id="q21">
+    <div class="q-number">Вопрос 21 из 25</div>
+    <div class="q-text">Кофермент аминотрансфераз — активная форма витамина В6, ___________.</div>
+    <div class="input-row">
+      <input type="text" class="text-input" placeholder="Впишите ответ...">
+      <button class="check-btn">Проверить</button>
+    </div>
+    <div class="feedback"></div>
+  </div>
+
+  <!-- Q22 -->
+  <div class="question" data-type="mc" data-correct="2" id="q22">
+    <div class="q-number">Вопрос 22 из 25</div>
+    <div class="q-text">Главный акцептор аминогрупп при трансаминировании:</div>
+    <div class="options">
+      <div class="option" data-i="0"><span class="opt-letter">А</span>Оксалоацетат</div>
+      <div class="option" data-i="1"><span class="opt-letter">Б</span>Пируват</div>
+      <div class="option" data-i="2"><span class="opt-letter">В</span>α-кетоглутарат → глутамат</div>
+      <div class="option" data-i="3"><span class="opt-letter">Г</span>Сукцинат</div>
+    </div>
+    <div class="feedback"></div>
+  </div>
+
+  <!-- Q23 -->
+  <div class="question" data-type="mc" data-correct="0" id="q23">
+    <div class="q-number">Вопрос 23 из 25</div>
+    <div class="q-text">При инфаркте миокарда в крови преимущественно повышается:</div>
+    <div class="options">
+      <div class="option" data-i="0"><span class="opt-letter">А</span>АСТ (АсАТ)</div>
+      <div class="option" data-i="1"><span class="opt-letter">Б</span>АЛТ (АлАТ)</div>
+      <div class="option" data-i="2"><span class="opt-letter">В</span>γ-глутамилтрансфераза</div>
+      <div class="option" data-i="3"><span class="opt-letter">Г</span>Щелочная фосфатаза</div>
+    </div>
+    <div class="feedback"></div>
+  </div>
+
+  <!-- Q24 -->
+  <div class="question" data-type="mc" data-correct="1" id="q24">
+    <div class="q-number">Вопрос 24 из 25</div>
+    <div class="q-text">Прямое окислительное дезаминирование (с NAD⁺ как коферментом) характерно прежде всего для:</div>
+    <div class="options">
+      <div class="option" data-i="0"><span class="opt-letter">А</span>Серина и треонина</div>
+      <div class="option" data-i="1"><span class="opt-letter">Б</span>Глутамата (фермент — глутаматдегидрогеназа)</div>
+      <div class="option" data-i="2"><span class="opt-letter">В</span>Гистидина (фермент — гистидаза)</div>
+      <div class="option" data-i="3"><span class="opt-letter">Г</span>Лизина и пролина</div>
+    </div>
+    <div class="feedback"></div>
+  </div>
+
+  <!-- ============== БЛОК 6: БИОГЕННЫЕ АМИНЫ ============== -->
+  <h2>6. Биогенные амины</h2>
+
+  <!-- Q25 — matching biogenic amines -->
+  <div class="question" data-type="match" id="q25">
+    <div class="q-number">Вопрос 25 из 25</div>
+    <div class="q-text">Соотнесите <b>биогенный амин</b> и <b>аминокислоту-предшественник</b>:</div>
+    <div class="match-grid">
+      <div class="match-col-title">Амин</div>
+      <div class="match-col-title">Из какой АК</div>
+    </div>
+    <div class="match-grid" id="match-area-q25">
+      <div class="match-item left" data-id="L1" data-pair="R3">Гистамин</div>
+      <div class="match-item right" data-id="R1" data-pair="L4">Тирозин</div>
+      <div class="match-item left" data-id="L2" data-pair="R2">Серотонин</div>
+      <div class="match-item right" data-id="R2" data-pair="L2">Триптофан</div>
+      <div class="match-item left" data-id="L3" data-pair="R4">ГАМК</div>
+      <div class="match-item right" data-id="R3" data-pair="L1">Гистидин</div>
+      <div class="match-item left" data-id="L4" data-pair="R1">Дофамин</div>
+      <div class="match-item right" data-id="R4" data-pair="L3">Глутамат</div>
+    </div>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="section-divider">✦ ✦ ✦</div>
+
+  <!-- Final result -->
+  <div id="final-result">
+    <div class="result-title">✦ Тест завершён ✦</div>
+    <div class="result-score"><span id="score-num">0</span><span> / 25</span></div>
+    <div class="result-message" id="result-msg"></div>
+    <button class="restart-btn" onclick="restartTest()">Пройти заново</button>
+  </div>
+
+  <div class="footer">@_nezilya. Курс биохимия с нуля &nbsp;✦&nbsp; Стр. 1</div>
+
+</div>
+
+<script>
+  const TOTAL = 25;
+  let answeredCount = 0;
+  let correctCount = 0;
+  const answeredSet = new Set();
+
+  // Feedback messages per question (after answering)
+  const FEEDBACK = {
+    q1: 'Депонирования свободных АК в виде «запасов» не существует — резервом служат структурные и функциональные белки тканей, в основном мышц.',
+    q2: 'Незаменимые АК организм не способен синтезировать — они должны поступать с пищей.',
+    q3: 'Положительный баланс: поступление азота > выведения. Характерно для роста (дети) и анаболических состояний.',
+    q4: 'Минимум 30% незаменимых АК — один из ключевых критериев качества белка.',
+    q5: 'Убиквитин — небольшой белок (76 а.о.), маркирующий мишени для протеасомной деградации.',
+    q6: 'Аутофагия удаляет долгоживущие компоненты и целые органеллы; стимулируется голоданием и физической нагрузкой.',
+    q7: 'Эти три гормона повышают синтез белка через разные механизмы (транспорт АК, трансляция, торможение распада).',
+    q8: 'Кортизол — главный глюкокортикоид, активирующий протеолиз для глюконеогенеза.',
+    q9: 'Главные → пепсиноген; обкладочные → HCl + фактор Касла; G → гастрин; ECL → гистамин; D → соматостатин.',
+    q10: 'Карбоангидраза (карбоангидраза II в обкладочных клетках) — Zn-содержащий фермент.',
+    q11: 'Омепразол необратимо блокирует H⁺/K⁺-АТФазу — это «золотой стандарт» снижения кислотности.',
+    q12: 'Оптимум пепсина — резко кислый: pH 1,5–2,0.',
+    q13: 'HCl запускает конформационное изменение и отщепление N-концевого пептида, далее пепсин активирует другие молекулы пепсиногена (аутокатализ).',
+    q14: 'Пернициозная (B12-дефицитная) анемия развивается при отсутствии фактора Касла.',
+    q15: 'Энтеропептидаза (энтерокиназа) запускает каскад: трипсин → активация всех остальных проферментов.',
+    q16: 'Трипсин — после Арг/Лиз; химотрипсин — после ароматических; КП-А — С-концевые ароматические/гидрофобные; КП-B — С-концевые Арг/Лиз.',
+    q17: 'Белок-ингибитор трипсина связывает любые случайно активированные молекулы трипсина в ацинусах.',
+    q18: 'PEPT-1 (Peptide Transporter 1) — Н⁺-зависимый симпортер, переносит ди- и трипептиды.',
+    q19: 'Глутатион (γ-глу-цис-гли) — донор γ-глутамильного остатка; фермент — γ-глутамилтрансфераза.',
+    q20: 'На транспорт одной АК через γ-глутамильный цикл затрачивается 3 АТФ — это «дорогой» путь.',
+    q21: 'Пиридоксальфосфат (ПФ) — производное витамина В6, образует с АК шиффово основание.',
+    q22: 'α-Кетоглутарат принимает аминогруппы и превращается в глутамат — «коллектор» азота.',
+    q23: 'АСТ повышается при поражении миокарда; АЛТ — более специфичен для печени.',
+    q24: 'Прямое окислительное дезаминирование характерно для глутамата (фермент — ГДГ, кофермент NAD⁺).',
+    q25: 'Гистамин ← гистидин; серотонин ← триптофан; ГАМК ← глутамат; дофамин ← тирозин.'
+  };
+
+  // Update progress bar
+  function updateProgress() {
+    document.getElementById('progress-count').textContent = `${answeredCount} / ${TOTAL}`;
+    document.getElementById('correct-count').textContent = correctCount;
+    document.getElementById('progress-fill').style.width = (answeredCount / TOTAL * 100) + '%';
+    if (answeredCount === TOTAL) {
+      showFinalResult();
+    }
+  }
+
+  function markAnswered(qId, isCorrect) {
+    if (answeredSet.has(qId)) return;
+    answeredSet.add(qId);
+    answeredCount++;
+    if (isCorrect) correctCount++;
+    const q = document.getElementById(qId);
+    q.classList.add('answered', isCorrect ? 'correct' : 'incorrect');
+    showFeedback(q, isCorrect, FEEDBACK[qId]);
+    updateProgress();
+  }
+
+  function showFeedback(qEl, isCorrect, text) {
+    const fb = qEl.querySelector('.feedback');
+    fb.classList.remove('correct', 'incorrect');
+    fb.classList.add('show', isCorrect ? 'correct' : 'incorrect');
+    fb.innerHTML = (isCorrect ? '<b>✓ Верно. </b>' : '<b>✗ Неверно. </b>') + text;
+  }
+
+  // ===== Multiple choice =====
+  document.querySelectorAll('.question[data-type="mc"]').forEach(q => {
+    const correct = parseInt(q.dataset.correct);
+    q.querySelectorAll('.option').forEach(opt => {
+      opt.addEventListener('click', () => {
+        if (answeredSet.has(q.id)) return;
+        const choice = parseInt(opt.dataset.i);
+        const opts = q.querySelectorAll('.option');
+        opts.forEach(o => {
+          o.classList.add('disabled');
+          const i = parseInt(o.dataset.i);
+          if (i === correct) o.classList.add('correct-answer');
+          else if (i === choice) o.classList.add('wrong-answer');
+        });
+        markAnswered(q.id, choice === correct);
+      });
+    });
+  });
+
+  // ===== Text input =====
+  document.querySelectorAll('.question[data-type="text"]').forEach(q => {
+    const input = q.querySelector('.text-input');
+    const btn = q.querySelector('.check-btn');
+    const answers = q.dataset.answers.split('|').map(a => normalize(a));
+
+    function normalize(s) {
+      return s.toLowerCase()
+        .replace(/ё/g, 'е')
+        .replace(/[\s\-—–_.,!?()'"«»]/g, '')
+        .trim();
+    }
+
+    function check() {
+      if (answeredSet.has(q.id)) return;
+      const val = normalize(input.value);
+      if (!val) { input.focus(); return; }
+      const isCorrect = answers.some(a => val === a || (a.length >= 4 && val.startsWith(a.slice(0, Math.min(a.length, val.length)))));
+      // softer match — exact normalized OR strong prefix match
+      const strongCorrect = answers.some(a => val === a) ||
+                           answers.some(a => a.length >= 5 && val.length >= 4 && (val.startsWith(a.substring(0, 5)) || a.startsWith(val.substring(0, Math.min(val.length, 5)))));
+      const finalCorrect = answers.some(a => val === a) || strongCorrect;
+      input.classList.add(finalCorrect ? 'correct' : 'incorrect');
+      input.disabled = true;
+      btn.disabled = true;
+      if (!finalCorrect) {
+        // show the first answer
+        const note = document.createElement('span');
+        note.style.color = 'var(--green)';
+        note.style.fontSize = '14px';
+        note.style.marginLeft = '6px';
+        note.style.fontStyle = 'italic';
+        note.textContent = ' → ' + q.dataset.answers.split('|')[0];
+        input.parentElement.appendChild(note);
+      }
+      markAnswered(q.id, finalCorrect);
+    }
+
+    btn.addEventListener('click', check);
+    input.addEventListener('keypress', e => {
+      if (e.key === 'Enter') check();
+    });
+  });
+
+  // ===== Matching =====
+  document.querySelectorAll('.question[data-type="match"]').forEach(q => {
+    let selectedLeft = null;
+    let matchedCount = 0;
+    const items = q.querySelectorAll('.match-item');
+    const totalPairs = q.querySelectorAll('.match-item.left').length;
+    let correctPairs = 0;
+
+    items.forEach(item => {
+      item.addEventListener('click', () => {
+        if (item.classList.contains('matched') || answeredSet.has(q.id)) return;
+
+        if (item.classList.contains('left')) {
+          // deselect previous left
+          q.querySelectorAll('.match-item.left.selected').forEach(el => el.classList.remove('selected'));
+          if (selectedLeft === item) {
+            selectedLeft = null;
+          } else {
+            item.classList.add('selected');
+            selectedLeft = item;
+          }
+        } else if (item.classList.contains('right') && selectedLeft) {
+          // try to match
+          const expectedRight = selectedLeft.dataset.pair;
+          const actualRight = item.dataset.id;
+          const isCorrect = expectedRight === actualRight;
+
+          selectedLeft.classList.remove('selected');
+          selectedLeft.classList.add('matched', isCorrect ? 'matched-correct' : 'matched-wrong');
+          item.classList.add('matched', isCorrect ? 'matched-correct' : 'matched-wrong');
+
+          // Add badges
+          matchedCount++;
+          if (isCorrect) correctPairs++;
+          const badge = matchedCount;
+          const lb = document.createElement('span');
+          lb.className = 'match-badge';
+          lb.textContent = badge;
+          selectedLeft.insertBefore(lb, selectedLeft.firstChild);
+          const rb = document.createElement('span');
+          rb.className = 'match-badge';
+          rb.textContent = badge;
+          item.insertBefore(rb, item.firstChild);
+
+          selectedLeft = null;
+
+          if (matchedCount === totalPairs) {
+            const allCorrect = correctPairs === totalPairs;
+            markAnswered(q.id, allCorrect);
+          }
+        }
+      });
+    });
+  });
+
+  // ===== Hint toggle =====
+  function toggleHint(btn) {
+    const hint = btn.nextElementSibling;
+    hint.classList.toggle('show');
+    btn.textContent = hint.classList.contains('show') ? 'скрыть подсказку' : 'показать подсказку';
+  }
+
+  // ===== Final result =====
+  function showFinalResult() {
+    const res = document.getElementById('final-result');
+    document.getElementById('score-num').textContent = correctCount;
+    const pct = (correctCount / TOTAL) * 100;
+    let msg = '';
+    if (pct >= 90) msg = '✦ Превосходно! Материал освоен на отлично.';
+    else if (pct >= 75) msg = '✦ Очень хорошо! Есть мелкие пробелы — освежите спорные темы.';
+    else if (pct >= 60) msg = 'Неплохо, но стоит вернуться к конспекту по слабым местам.';
+    else if (pct >= 40) msg = 'Тема понята частично. Рекомендуется повторное прохождение конспекта.';
+    else msg = 'Стоит пересмотреть материал занятия с самого начала и попробовать снова.';
+    document.getElementById('result-msg').textContent = msg;
+    res.classList.add('show');
+    setTimeout(() => res.scrollIntoView({ behavior: 'smooth', block: 'center' }), 300);
+  }
+
+  function restartTest() {
+    location.reload();
+  }
+</script>
+
+</body>
+</html>
